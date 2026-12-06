@@ -554,3 +554,50 @@ button,
         color: var(--color-texto);
     }
 }
+@media print {
+    .salto,
+    .menu-movil,
+    .volver-arriba,
+    .pie-sitio__legal {
+        display: none;
+    }
+    body {
+        background: white;
+        color: black;
+        font-size: 11pt;
+    }
+    .cabecera-sitio,
+    .pie-sitio,
+    .cabecera-hero {
+        background: none;
+        color: black;
+        box-shadow: none;
+    }
+    .cabecera-sitio a,
+    .pie-sitio a {
+        color: black;
+    }
+    a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-size: 0.85em;
+        color: #555;
+    }
+    h2,
+    h3 {
+        break-after: avoid;
+    }
+    figure,
+    table,
+    .tarjeta-artista {
+        break-inside: avoid;
+    }
+    p {
+        orphans: 3;
+        widows: 3;
+    }
+}
+
+@page {
+    size: A4;
+    margin: 2cm;
+}
