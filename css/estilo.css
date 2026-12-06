@@ -523,6 +523,8 @@ button,
     }
 }
 
+}
+
 @media (prefers-color-scheme: dark) {
     :root {
         color-scheme: dark;
@@ -555,6 +557,19 @@ button,
     }
 }
 @media print {
+    :root {
+        color-scheme: light;
+        --color-fondo: #FFFFFF;
+        --color-texto: #000000;
+        --color-superficie: #EEEEEE;
+        --color-tarjeta: #FFFFFF;
+        --color-enlace: #000000;
+        --color-borde: #999999;
+        --color-fila-alterna: #F2F2F2;
+        --sombra-tarjeta: none;
+        --sombra-cabecera: none;
+        --sombra-elevada: none;
+    }
     .salto,
     .menu-movil,
     .volver-arriba,
@@ -562,8 +577,6 @@ button,
         display: none;
     }
     body {
-        background: white;
-        color: black;
         font-size: 11pt;
     }
     .cabecera-sitio,
@@ -572,15 +585,175 @@ button,
         background: none;
         color: black;
         box-shadow: none;
+        border: none;
+    }
+    .cabecera-hero {
+        min-height: auto;
+        padding: var(--esp-s) 0;
     }
     .cabecera-sitio a,
     .pie-sitio a {
         color: black;
     }
+        .pie-sitio {
+        margin-block-start: var(--esp-m);
+        padding-block: var(--esp-s);
+        border-top: 1px solid var(--color-borde);
+        break-inside: avoid;
+    }
+    .pie-sitio .contenedor {
+        gap: var(--esp-xs);
+    }
+    .pie-sitio__info {
+        border-top: none;
+        padding-block-start: 0;
+    }
+    .rejilla-artistas {
+        grid-template-columns: 1fr;
+    }
+    .tarjeta-artista {
+        grid-template-columns: 140px 1fr;
+        grid-template-rows: auto 1fr auto;
+        align-items: start;
+        transform: none;
+    }
+    .tarjeta-artista h3,
+    .tarjeta-artista p {
+        grid-column: 2;
+    }
+    .tarjeta-artista img {
+        grid-column: 1;
+        grid-row: 1 / 4;
+    }
     a[href^="http"]::after {
         content: " (" attr(href) ")";
         font-size: 0.85em;
-        color: #555;
+        color: #555555;
+    }
+    h2,
+    h3 {
+        break-after: avoid;
+    }
+    figure,
+    table,
+    .tarjeta-artista {
+        break-inside: avoid;
+    }
+    p {
+        orphans: 3;
+        widows: 3;
+    }
+}
+
+@page {
+    size: A4;
+    margin: 2cm;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --color-fondo: #07111C;
+        --color-texto: #F4F1EA;
+        --color-superficie: #1A3555;
+        --color-tarjeta: #102236;
+        --color-enlace: #3CC3C0;
+        --color-borde: rgb(250 247 242 / 25%);
+        --color-borde-campo: rgb(250 247 242 / 45%);
+        --color-fila-alterna: rgb(250 247 242 / 6%);
+        --color-linea-pie: rgb(250 247 242 / 25%);
+        --sombra-tarjeta: none;
+        --sombra-cabecera: none;
+        --sombra-elevada: 0 8px 24px rgb(0 0 0 / 50%);
+    }
+    .cabecera-sitio {
+        background-color: #0E2740;
+        border-block-end: 1px solid var(--color-borde);
+    }
+    .pie-sitio {
+        background-color: #0E2740;
+        border-block-start: 1px solid var(--color-borde);
+    }
+    input,
+    textarea,
+    select {
+        background-color: var(--color-tarjeta);
+        color: var(--color-texto);
+    }
+}
+@media print {
+    :root {
+        color-scheme: light;
+        --color-fondo: #FFFFFF;
+        --color-texto: #000000;
+        --color-superficie: #EEEEEE;
+        --color-tarjeta: #FFFFFF;
+        --color-enlace: #000000;
+        --color-borde: #999999;
+        --color-fila-alterna: #F2F2F2;
+        --sombra-tarjeta: none;
+        --sombra-cabecera: none;
+        --sombra-elevada: none;
+    }
+    .salto,
+    .menu-movil,
+    .volver-arriba,
+    .pie-sitio__legal {
+        display: none;
+    }
+    body {
+        font-size: 11pt;
+    }
+    .cabecera-sitio,
+    .pie-sitio,
+    .cabecera-hero {
+        background: none;
+        color: black;
+        box-shadow: none;
+        border: none;
+    }
+    .cabecera-hero {
+        min-height: auto;
+        padding: var(--esp-s) 0;
+    }
+    .cabecera-sitio a,
+    .pie-sitio a {
+        color: black;
+    }
+        .pie-sitio {
+        margin-block-start: var(--esp-m);
+        padding-block: var(--esp-s);
+        border-top: 1px solid var(--color-borde);
+        break-inside: avoid;
+    }
+    .pie-sitio .contenedor {
+        gap: var(--esp-xs);
+    }
+    .pie-sitio__info {
+        border-top: none;
+        padding-block-start: 0;
+    }
+    .rejilla-artistas {
+        grid-template-columns: 1fr;
+    }
+    .tarjeta-artista {
+        grid-template-columns: 140px 1fr;
+        grid-template-rows: auto 1fr auto;
+        align-items: start;
+        transform: none;
+    }
+    .tarjeta-artista h3,
+    .tarjeta-artista p {
+        grid-column: 2;
+    }
+    .tarjeta-artista img {
+        grid-column: 1;
+        grid-row: 1 / 4;
+    }
+    a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-size: 0.85em;
+        color: #555555;
     }
     h2,
     h3 {
